@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="21ilAdXCRW8i5bSinvn0Csw6lUdQNCB1Fiyy95PcVlM" />
+<title>ALL-combat news | UFC, Boxing, Muay Thai and Kickboxing</title>
+<meta name="description" content="Upcoming UFC, boxing, Muay Thai and kickboxing events and the latest combat sports news, in English, Spanish and Arabic.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--ink:#f1ede4;--mute:#8d8a82;--line:#26241f;--gold:#f2b33d;--card:#0d0c0a}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3,.disp{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1;letter-spacing:.01em}
+a{color:inherit}
+main{max-width:640px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 8px;display:flex;align-items:baseline;justify-content:space-between}
+header .logo{font-size:30px}
+header .logo b{color:var(--gold);font-weight:800}
+.live{margin:10px 0 22px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;font-size:14px;color:var(--mute)}
+.live.on{border-color:var(--gold);color:var(--ink)}
+.live.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-end:8px}
+.hero{padding:6px 0 26px;border-bottom:1px solid var(--line)}
+.hero small{color:var(--gold);font-size:15px;font-weight:600}
+.hero h1{font-size:clamp(46px,14vw,84px);margin:8px 0 10px;text-transform:uppercase}
+.hero p{color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:none;color:var(--ink);padding:9px 15px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.chip:focus-visible,.tab:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ev{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:14px}
+.date{text-align:center;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800}
+.date span{display:block;font-size:34px;line-height:1}
+.date em{font-style:normal;font-size:14px;color:var(--gold);font-weight:600}
+.ev h3{font-size:24px}
+.ev .m{margin-top:4px}
+.ev .s{color:var(--mute);font-size:14px;margin-top:4px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);color:var(--mute);border-radius:4px;padding:1px 7px;margin-inline-end:6px}
+.empty{padding:28px 0;color:var(--mute)}
+.news a{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.news h3{font-size:24px;margin-bottom:6px}
+.news .s{color:var(--mute);font-size:14px}
+h2{font-size:30px;margin:26px 0 4px}
+.sec p{color:var(--mute);margin-top:6px}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px;font:inherit;width:100%;margin-top:12px}
+nav{position:fixed;inset:auto 0 0 0;background:#000;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;background:none;border:0;color:var(--mute);padding:16px 0;font:inherit;font-size:15px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);box-shadow:inset 0 2px 0 var(--gold)}
+.page{display:none}.page.on{display:block}
+.note{color:var(--mute);font-size:13px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo disp">ALL<b>-</b>combat news</div></header>
+
+<section id="home" class="page on">
+  <div id="live" class="live"></div>
+  <div class="hero" id="hero"></div>
+  <div class="chips" id="chips" role="group"></div>
+  <div id="events"></div>
+  <p class="note" id="upd"></p>
+</section>
+
+<section id="news" class="page news">
+  <h2 id="t-news"></h2>
+  <div id="articles"></div>
+  <h2 id="t-int"></h2>
+  <p class="empty" id="int-empty"></p>
+</section>
+
+<section id="profile" class="page sec">
+  <h2 id="t-prof"></h2>
+  <label for="lang" id="t-lang" style="display:block;margin-top:14px"></label>
+  <select id="lang">
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="ar">العربية</option>
+  </select>
+  <p class="note" id="t-src"></p>
+</section>
+</main>
+
+<nav role="tablist">
+  <button class="tab" role="tab" data-p="home" id="n-home"></button>
+  <button class="tab" role="tab" data-p="news" id="n-news"></button>
+  <button class="tab" role="tab" data-p="profile" id="n-profile"></button>
+</nav>
+
+<script>
+const T={
+en:{home:"Home",news:"News",profile:"Profile",next:"Next event",today:"Today",latest:"🔥 Latest",ufc:"UFC",boxing:"Boxing",muaythai:"Muay Thai",kickboxing:"Kickboxing",
+liveOff:"No event is live right now.",liveOn:"Event day: ",none:"No events in this section yet.",newsT:"Latest news",intT:"Fighter interviews",
+intE:"No fighter interviews added yet.",profT:"Profile",langT:"Language",src:"Events are checked against public schedules. Dates can change, so check the broadcaster before you watch.",upd:"Updated Nov 30, 2026",read:"Read on "},
+es:{home:"Inicio",news:"Noticias",profile:"Perfil",next:"Próximo evento",today:"Hoy",latest:"🔥 Últimas",ufc:"UFC",boxing:"Boxeo",muaythai:"Muay Thai",kickboxing:"Kickboxing",
+liveOff:"No hay ningún evento en vivo ahora.",liveOn:"Día de evento: ",none:"Todavía no hay eventos en esta sección.",newsT:"Últimas noticias",intT:"Entrevistas con peleadores",
+intE:"Todavía no hay entrevistas.",profT:"Perfil",langT:"Idioma",src:"Los eventos se comparan con calendarios públicos. Las fechas pueden cambiar, así que confirma con la cadena antes de verlos.",upd:"Actualizado el 30 nov 2026",read:"Leer en "},
+ar:{home:"الرئيسية",news:"الأخبار",profile:"الملف الشخصي",next:"الحدث القادم",today:"اليوم",latest:"🔥 الأحدث",ufc:"UFC",boxing:"الملاكمة",muaythai:"مواي تاي",kickboxing:"الكيك بوكسينغ",
+liveOff:"لا يوجد حدث مباشر الآن.",liveOn:"يوم الحدث: ",none:"لا توجد أحداث في هذا القسم بعد.",newsT:"آخر الأخبار",intT:"مقابلات المقاتلين",
+intE:"لم تتم إضافة مقابلات بعد.",profT:"الملف الشخصي",langT:"اللغة",src:"تتم مقارنة الأحداث بجداول عامة. قد تتغير المواعيد، لذا تأكد من القناة الناقلة قبل المشاهدة.",upd:"تم التحديث في 30 نوفمبر 2026",read:"اقرأ في "}
+};
+const EV=[
+{d:"2026-12-04",s:["muaythai"],n:"The Inner Circle 41",m:"Songchainoi vs. Rifdean",p:"ONE Championship"},
+{d:"2026-12-05",s:["ufc"],n:"UFC Fight Night",m:"Israel Adesanya vs. Shara Magomedov",p:"Paramount+"},
+{d:"2026-12-05",s:["boxing"],n:"Benavidez vs. Cieślak",m:"Cruiserweight",p:"Glendale, USA"},
+{d:"2026-12-11",s:["boxing"],n:"Fury vs. Joshua",m:"Heavyweight",p:"Cardiff, Wales"},
+{d:"2026-12-12",s:["ufc"],n:"UFC 335",m:"Charles Oliveira vs. Diego Lopes",p:"T-Mobile Arena, Las Vegas"},
+{d:"2026-12-12",s:["boxing"],n:"Bivol vs. Smith",m:"Light heavyweight",p:"Yekaterinburg, Russia"},
+{d:"2026-12-12",s:["muaythai","kickboxing"],n:"ONE 174",m:"",p:"Shanghai Indoor Stadium, Shanghai"},
+{d:"2026-12-19",s:["boxing"],n:"Cacace vs. Ball",m:"Super featherweight",p:"Belfast, Northern Ireland"},
+{d:"2026-12-24",s:["boxing"],n:"Jake Paul vs. Cédric Doumbé",m:"Cruiserweight",p:"Coca-Cola Arena, Dubai"}
+];
+const NEWS=[
+{t:"Fury and Joshua finally meet in Cardiff on Dec. 11",s:"The National",u:"https://www.thenationalnews.com/sport/combat-sports/2026/11/22/fury-v-joshua-jake-paul-and-more-the-biggest-boxing-fights-still-to-come-in-2026/"},
+{t:"The UFC schedule for the end of 2026, card by card",s:"CBS Sports",u:"https://www.cbssports.com/ufc/news/2026-ufc-event-schedule-jiri-prochazka-navajo-stirling-charles-oliveira-diego-lopes/"},
+{t:"Boxing schedule for 2026: the fights still to come",s:"CBS Sports",u:"https://www.cbssports.com/boxing/news/boxing-schedule-for-2026-dates-tyson-fury-vs-anthony-joshua-david-benavidez-dmitry-bivol/"},
+{t:"ONE Championship returns to Shanghai on Dec. 12",s:"Middle Easy",u:"https://middleeasy.com/mma-news/one-174-shanghai-december12-2026-china-return/"}
+];
+const $=id=>document.getElementById(id);
+let lang="en",filter="latest",page="home";
+try{lang=localStorage.getItem("lang")||"en"}catch(e){}
+if(!T[lang])lang="en";
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const loc=()=>({en:"en-US",es:"es",ar:"ar"})[lang];
+function render(){
+  const t=T[lang],today=iso(new Date());
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $("lang").value=lang;
+  ["home","news","profile"].forEach(k=>{const b=$("n-"+k);b.textContent=t[k];b.setAttribute("aria-selected",k===page);document.getElementById(k).classList.toggle("on",k===page)});
+  const up=EV.filter(e=>e.d>=today);
+  const now=EV.filter(e=>e.d===today);
+  const lv=$("live");
+  lv.className="live"+(now.length?" on":"");
+  lv.textContent=now.length?t.liveOn+now.map(e=>e.n).join(", "):t.liveOff;
+  const nx=up[0];
+  $("hero").innerHTML=nx?`<small>${t.next} · ${nx.d===today?t.today:new Date(nx.d+"T12:00:00").toLocaleDateString(loc(),{weekday:"long",month:"long",day:"numeric"})}</small><h1></h1><p></p>`:"";
+  if(nx){const h=$("hero");h.querySelector("h1").textContent=nx.n;h.querySelector("p").textContent=[nx.m,nx.p].filter(Boolean).join(" · ")}
+  $("chips").innerHTML=["latest","ufc","boxing","muaythai","kickboxing"].map(k=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${t[k]}</button>`).join("");
+  const list=up.filter(e=>filter==="latest"||e.s.includes(filter));
+  $("events").innerHTML=list.length?"":`<p class="empty">${t.none}</p>`;
+  list.forEach(e=>{
+    const dt=new Date(e.d+"T12:00:00"),el=document.createElement("div");
+    el.className="ev";
+    el.innerHTML=`<div class="date"><span>${dt.getDate()}</span><em>${dt.toLocaleDateString(loc(),{month:"short"})}</em></div><div><h3></h3><div class="m"></div><div class="s"></div></div>`;
+    el.querySelector("h3").textContent=e.n;
+    el.querySelector(".m").textContent=e.m;
+    el.querySelector(".s").innerHTML=e.s.map(k=>`<span class="tag">${t[k]}</span>`).join("");
+    el.querySelector(".s").append(e.p);
+    $("events").appendChild(el);
+  });
+  $("upd").textContent=t.upd;
+  $("t-news").textContent=t.newsT;$("t-int").textContent=t.intT;$("int-empty").textContent=t.intE;
+  $("articles").innerHTML="";
+  NEWS.forEach(n=>{const a=document.createElement("a");a.href=n.u;a.target="_blank";a.rel="noopener";
+    a.innerHTML="<h3></h3><div class='s'></div>";a.querySelector("h3").textContent=n.t;a.querySelector(".s").textContent=t.read+n.s;$("articles").appendChild(a)});
+  $("t-prof").textContent=t.profT;$("t-lang").textContent=t.langT;$("t-src").textContent=t.src;
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip");if(c){filter=c.dataset.f;render();return}
+  const b=e.target.closest(".tab");if(b){page=b.dataset.p;render();window.scrollTo(0,0)}
+});
+$("lang").addEventListener("change",e=>{lang=e.target.value;try{localStorage.setItem("lang",lang)}catch(x){}render()});
+render();
+</script>
+</body>
+</html>
